@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios de Texto</title>
+</head>
+<body>
+
+<h2>Analizador de Texto</h2>
+
+<textarea id="texto" rows="6" cols="50"></textarea>
+<br><br>
+<button onclick="analizar()">Analizar</button>
+
+<pre id="salida"></pre>
+
+<script>
+function contarPalabras(t){
+    let c = 0;
+    let dentro = false;
+    for(let i=0;i<t.length;i++){
+        if(t[i] !== ' ' && t[i] !== '\n'){
+            if(!dentro){ c++; dentro = true; }
+        } else dentro = false;
+    }
+    return c;
+}
+
+function contarSignos(t){
+    let s = ['.',',',';',':','!','?','¿','¡','"'];
+    let total = 0;
+    for(let i=0;i<t.length;i++){
+        for(let j=0;j<s.length;j++) if(t[i] === s[j]) total++;
+    }
+    return total;
+}
+
+function contarVocales(t){
+    let v = ['a','e','i','o','u','A','E','I','O','U'];
+    let total = 0;
+    for(let i=0;i<t.length;i++){
+        for(let j=0;j<v.length;j++) if(t[i] === v[j]) total++;
+    }
+    return total;
+}
+
+function contarConsonantes(t){
+    let v = ['a','e','i','o','u','A','E','I','O','U'];
+    let total = 0;
+    for(let i=0;i<t.length;i++){
+        let c = t[i];
+        if((c>='A'&&c<='Z')||(c>='a'&&c<='z')){
+            let esV = false;
+            for(let j=0;j<v.length;j++) if(c===v[j]) esV=true;
+            if(!esV) total++;
+        }
+    }
+    return total;
+}
+
+function contarDigitos(t){
+    let total = 0;
+    for(let i=0;i<t.length;i++) if(t[i]>='0'&&t[i]<='9') total++;
+    return total;
+}
+
+function palabrasMayus(t){
+    let total = 0;
+    let inicio = true;
+    for(let i=0;i<t.length;i++){
+        let c = t[i];
+        if(inicio && c>='A'&&c<='Z') total++;
+        if(c===' '||c==='\n') inicio=true; else inicio=false;
+    }
+    return total;
+}
+
+function palabrasMinus(t){
+    let total = 0;
+    let inicio = true;
+    for(let i=0;i<t.length;i++){
+        let c = t[i];
+        if(inicio && c>='a'&&c<='z') total++;
+        if(c===' '||c==='\n') inicio=true; else inicio=false;
+    }
+    return total;
+}
+
+function contarParrafos(t){
+    if(t.length===0) return 0;
+    let p=1;
+    for(let i=0;i<t.length;i++) if(t[i]==='\n') p++;
+    return p;
+}
+
+function invertir(t){
+    let inv="";
+    for(let i=t.length-1;i>=0;i--) inv+=t[i];
+    return inv;
+}
+
+function contarCaracteres(t){
+    return t.length;
+}
+
+function analizar(){
+    let t=document.getElementById("texto").value;
+    let out="";
+    out += "Palabras: " + contarPalabras(t) + "\n";
+    out += "Signos: " + contarSignos(t) + "\n";
+    out += "Vocales: " + contarVocales(t) + "\n";
+    out += "Consonantes: " + contarConsonantes(t) + "\n";
+    out += "Dígitos: " + contarDigitos(t) + "\n";
+    out += "Mayúscula inicial: " + palabrasMayus(t) + "\n";
+    out += "Minúscula inicial: " + palabrasMinus(t) + "\n";
+    out += "Párrafos: " + contarParrafos(t) + "\n";
+    out += "Total caracteres: " + contarCaracteres(t) + "\n";
+    out += "Texto invertido: " + invertir(t) + "\n";
+    document.getElementById("salida").textContent = out;
+}
+</script>
+
+</body>
+</html>
